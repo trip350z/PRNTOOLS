@@ -221,3 +221,5 @@ Free Pascal・Lazarus・検証用展開ツールの配布物は作業用フォ�
 
 LinuxのIDE登録は2026-12-11にUbuntu 26.04 / Lazarus 4.4で確認済みです。PRNToolsパレットへの表示、TPrintToolの配置、プロパティ表示、保存、アプリのビルド・起動に成功しました。[登録手順](../fom-designer-lcl/LINUX.ja.md#linux版lazarusへのコンポーネント登録確認済み)を参照してください。
 
+Linux版の導入から帳票作成までの説明は[使用ガイド 第12章](../source-delphi7/USER_GUIDE.ja.md#sec-12)を参照してください。
+
