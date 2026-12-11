@@ -10,10 +10,10 @@ Windows専用のGDI・DEVMODE・Winspool呼出を新しいライブラリから�
 | --- | --- | --- |
 | Windows / Win32 | LCL win32、Printer4Lazarus | Lazarus 4.0 + FPC 3.2.2でRuntime/Designパッケージ・デモ・テストのビルド成功。描画・PDF・文字コード・設定保存・デモフォーム生成を実行確認 |
 | Windows / Win64 | LCL win32 | 共通ソース。64bitでのビルドは未確認 |
-| Linux | LCL GTK2とCUPSを基本に想定 | 共通ソースとビルドスクリプトを用意。Linux環境でのコンパイル・実行は未確認 |
+| Linux | LCL GTK2とCUPSを基本に想定 | Ubuntu 26.04 x86_64（WSL2）、Lazarus 4.4 / FPC 3.2.2 / GTK2でエディターとともにビルド・描画を確認。実印刷は未確認 |
 | macOS | LCL Cocoaを基本に想定 | 共通ソースとビルドスクリプトを用意。Intel/Apple Siliconの実機でのコンパイル・実行は未確認 |
 
-**Linux・macOSの動作確認済みバイナリは含めていません。各OSのネイティブ環境でビルドと実印刷の確認が必要です。** Windowsでも実プリンタの印刷、ネイティブ印刷ダイアログの操作、IDEパレットへの実際のインストールは未確認です。
+Linuxエディターの導入方法は[Linux版の手順](../fom-designer-lcl/LINUX.ja.md)を参照してください。macOSは未検証です。実印刷は各OSで確認してください。 Windowsでも実プリンタの印刷、ネイティブ印刷ダイアログの操作、IDEパレットへの実際のインストールは未確認です。
 
 ## 同梱物
 

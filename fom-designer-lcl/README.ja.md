@@ -2,6 +2,8 @@
 
 既存のDelphi 7版FOM作成エディターをLazarusへ移植しました。元のDelphi 7版は別ディレクトリに保持しています。
 
+Linuxでの導入は[Linux版の手順](LINUX.ja.md)を参照してください。
+
 ## 起動
 
 Windows 64bit版は `bin/windows-x86_64/FomDesignerLCL.exe` です。64bit版Windowsで使用してください。
@@ -60,7 +62,7 @@ LAZBUILD=/path/to/lazbuild FPC=/path/to/fpc LAZARUS_DIR=/path/to/lazarus sh buil
 
 Linuxは既定gtk2、macOSはcocoaです。`LCL_WIDGETSET=qt5`等で変更できますが、対象widgetsetのLCLとOS開発ライブラリが必要です。クロスコンパイルの自動設定は含めません。macOSアプリの配布署名・公証も含めません。
 
-出力先は `build/<CPU>-<OS>/<widgetset>/` です。設定用にローカル`.lazarus-config`を使用します。テンプレートを独自変更する場合は出力EXEと同じ場所へコピーします。
+出力先は `build/<CPU>-<OS>/<widgetset>/` です。設定用にローカル`.lazarus-config*`を使用します。テンプレートを独自変更する場合は出力EXEと同じ場所へコピーします。
 
 ## 検証状況
 
@@ -69,7 +71,8 @@ Linuxは既定gtk2、macOSはcocoaです。`LCL_WIDGETSET=qt5`等で変更でき
 - エディター自動検証: プロパティ・ソース編集、ドラッグ、Undo/Redo、不正ソースの拒否、既存ファイルの置換保存・再読み込みを確認。
 - 旧CP932サンプルの日本語・縦書き・図形・BMP・バーコードを描画して画像確認。
 - Windows 64bit / Win32 widgetset: ビルド・モデル検証・エディター自動検証に成功（FPC 3.2.2 x86_64-win64）。
-- Linux / macOS: 可搬コードとビルド設定を用意。実機ビルド・実行は未確認。
+- Linux: Ubuntu 26.04 x86_64（WSL2）、Lazarus 4.4 / FPC 3.2.2 / GTK2でビルド・自動検証・日本語サンプル描画を確認。
+- macOS: 可搬コードとビルド設定を用意。実機ビルド・実行は未確認。
 - プリンタでの紙出力、各OSのネイティブダイアログ、手操作による全UI検証は未実施。
 
 自動検証は `ModelChecks`、GUI側は `FomDesignerLCL --selftest /absolute/path/to/examples/quickstart.fom` を実行します。GUI側はデスクトップ環境が必要です。ログと描画BMPは実行ファイルの隣に出力します。紙出力は行いません。

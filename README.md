@@ -33,7 +33,7 @@ Lazarus 4.0 / Free Pascal 3.2.2でWindows 32bit・64bitのビルドと自動テ�
 ## 検証範囲
 
 Windows 32bit・64bitで編集・保存・描画・日本語文字コード・サイズ変更・Undoの自動テストを実施しています。
-Linux/macOS向けの可搬コードとビルド設定を含みますが、実機でのビルド・実行は未確認です。
+LinuxはUbuntu 26.04 x86_64（WSL2）、Lazarus 4.4 / GTK2でビルド・自動テスト・日本語描画を確認しました。[Linux導入手順](fom-designer-lcl/LINUX.ja.md)を参照してください。macOSは未確認です。
 実プリンタでの紙出力は利用環境で確認してください。
 
 ## ライセンス
