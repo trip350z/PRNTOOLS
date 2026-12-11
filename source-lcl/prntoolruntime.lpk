@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG><Package Version="5"><Name Value="PRNToolRuntime"/><Type Value="RunTime"/>
+<Author Value="PRNTOOL"/><Description Value="Portable PRNTOOL for Lazarus LCL"/>
+<CompilerOptions><Version Value="11"/><SearchPaths><UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)/$(LCLWidgetType)"/></SearchPaths></CompilerOptions>
+<Files Count="7"><Item1><Filename Value="pt_fomcore.pas"/><UnitName Value="pt_fomcore"/></Item1><Item2><Filename Value="pt_fomjob.pas"/><UnitName Value="pt_fomjob"/></Item2><Item3><Filename Value="pt_fompdf.pas"/><UnitName Value="pt_fompdf"/></Item3><Item4><Filename Value="pt_fompreview.pas"/><UnitName Value="pt_fompreview"/></Item4><Item5><Filename Value="pt_fomprint.pas"/><UnitName Value="pt_fomprint"/></Item5><Item6><Filename Value="pt_fomrender.pas"/><UnitName Value="pt_fomrender"/></Item6><Item7><Filename Value="pt_prntool.pas"/><UnitName Value="pt_prntool"/></Item7></Files><RequiredPkgs Count="3"><Item1><PackageName Value="Printer4Lazarus"/></Item1><Item2><PackageName Value="LCL"/></Item2><Item3><PackageName Value="LazUtils"/></Item3></RequiredPkgs>
+<UsageOptions><UnitPath Value="$(PkgOutDir)"/></UsageOptions></Package></CONFIG>

@@ -1,0 +1,16 @@
+package PRNToolsDesignD7;
+
+{$DESIGNONLY}
+{$DESCRIPTION 'PRNTools VCL component registration'}
+{$IMPLICITBUILD OFF}
+
+requires
+  rtl,
+  vcl,
+  designide,
+  PRNToolsRuntimeD7;
+
+contains
+  PT_PrintToolReg in 'PT_PrintToolReg.pas';
+
+end.

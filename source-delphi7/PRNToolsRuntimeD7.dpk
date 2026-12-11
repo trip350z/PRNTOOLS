@@ -1,0 +1,25 @@
+package PRNToolsRuntimeD7;
+
+{$RUNONLY}
+{$DESCRIPTION 'PRNTools VCL runtime library'}
+{$IMPLICITBUILD OFF}
+
+requires
+  rtl,
+  vcl,
+  vclx,
+  vclsmp;
+
+contains
+  PT_D7Compat in 'PT_D7Compat.pas',
+  PT_PRNTOOL in 'PT_PRNTOOL.pas',
+  PT_ImageOut in 'PT_ImageOut.pas',
+  PT_Imagedsp in 'PT_Imagedsp.pas',
+  PT_PRINTOUT in 'PT_PRINTOUT.PAS',
+  PT_VDBPRN in 'PT_VDBPRN.PAS',
+  PT_PRINTDLG in 'PT_PRINTDLG.PAS',
+  PT_EDITFILE in 'PT_EDITFILE.PAS',
+  PT_PFROM in 'PT_PFROM.PAS',
+  PT_FAX in 'PT_FAX.PAS';
+
+end.

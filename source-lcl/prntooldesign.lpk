@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG><Package Version="5"><Name Value="PRNToolDesign"/><Type Value="DesignTime"/>
+<Author Value="PRNTOOL"/><Description Value="Portable PRNTOOL for Lazarus LCL"/>
+<CompilerOptions><Version Value="11"/><SearchPaths><UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)/$(LCLWidgetType)"/></SearchPaths></CompilerOptions>
+<Files Count="1"><Item1><Filename Value="pt_prntoolreg.pas"/><UnitName Value="PT_PrnToolReg"/><HasRegisterProc Value="True"/></Item1></Files><RequiredPkgs Count="2"><Item1><PackageName Value="PRNToolRuntime"/></Item1><Item2><PackageName Value="LCL"/></Item2></RequiredPkgs>
+<UsageOptions><UnitPath Value="$(PkgOutDir)"/></UsageOptions></Package></CONFIG>

@@ -1,0 +1,17 @@
+**/build/
+**/bin/
+**/lib/
+**/.lazarus-config*/
+*.dcu
+*.ppu
+*.o
+*.obj
+*.exe
+*.dll
+*.bpl
+*.dcp
+*.lps
+*.log
+*.bak
+*.tmp
+__pycache__/

@@ -1,0 +1,4 @@
+/build/
+/.lazarus-config/
+*.lps
+*.log

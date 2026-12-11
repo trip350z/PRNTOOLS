@@ -1,0 +1,11 @@
+build/
+lib/
+.lazarus-config/
+*.ppu
+*.o
+*.or
+*.a
+*.compiled
+*.lps
+*.bak
+*.exe
