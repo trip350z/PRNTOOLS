@@ -59,7 +59,7 @@ var
 implementation
 
 uses
-  PT_Imagedsp, PT_PrintOut, PT_D7Compat;
+  PT_Imagedsp, PT_PrintOut, PT_D7Compat, PT_PngImage;
 
 var
   StrPos: Integer;
@@ -1063,7 +1063,7 @@ begin
         if (FileExists(BitmapFile)) then begin
           Bitmap := TBitmap.Create;
           try
-          Bitmap.LoadFromFile(BitmapFile);
+          LoadPrintImage(Bitmap,BitmapFile);
           if (OutPutCanvas = Printer.Canvas) then
              PrintBitmap(OutPutCanvas, X+LM, Y+TM, X2+LM, Y2+TM, Bitmap)
           else begin

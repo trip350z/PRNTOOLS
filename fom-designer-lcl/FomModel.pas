@@ -65,7 +65,7 @@ begin
   if Kind = 'R' then
     Result := 'X;Y;X2;Y2;Corner width;Corner height;Pen width;Pen style;Color;Fill color;Fill style';
   if Kind = 'F' then Result := 'X;Y;X2;Y2;Color';
-  if Kind = 'I' then Result := 'X;Y;X2;Y2;BMP file';
+  if Kind = 'I' then Result := 'X;Y;X2;Y2;Image file';
   if Kind = 'Z' then Result := 'Barcode type;X;Y;Height;Width;Data;Rotation';
   if Kind = 'P' then Result := 'Paper width;Paper height';
   if Kind = 'M' then Result := 'Top margin;Left margin';
@@ -161,7 +161,7 @@ begin
         Name:=Names[I];
         if (Name<>'Text') and (Name<>'Font') and (Name<>'Style') and
           (Name<>'Align') and (Name<>'Align H') and (Name<>'Align V') and
-          (Name<>'BMP file') and (Name<>'Barcode type') and (Name<>'Data') then Fields[I]:=Defaults[I];
+          (Name<>'Image file') and (Name<>'Barcode type') and (Name<>'Data') then Fields[I]:=Defaults[I];
       end;
   finally Names.Free; Defaults.Free; end;
 end;
@@ -347,7 +347,7 @@ var F, Names: TStringList; I,J,N,V: Integer; K,S,Name: string;
   begin
     Result:=(Field<>'Text') and (Field<>'Font') and (Field<>'Style') and
       (Field<>'Align') and (Field<>'Align H') and (Field<>'Align V') and
-      (Field<>'BMP file') and (Field<>'Barcode type') and (Field<>'Data');
+      (Field<>'Image file') and (Field<>'Barcode type') and (Field<>'Data');
   end;
 begin
   Errors.Clear; F:=TStringList.Create; Names:=TStringList.Create;
@@ -396,11 +396,11 @@ begin
             if (F[J]<>'') and (F[J]<>'T') and (F[J]<>'C') and (F[J]<>'B') then Problem('Vertical align must be T, C or B.');
           if Name='Style' then
             if Pos('|'+F[J]+'|','||B|I|U|S|BI|BU|BS|IU|IS|BIU|BIS|')=0 then Problem('Unsupported font style.');
-          if Name='BMP file' then
+          if Name='Image file' then
           begin
             S:=F[J]; if not FilenameIsAbsolute(S) then S:=ExpandFileName(IncludeTrailingPathDelimiter(BaseFolder)+S);
-            if (F[J]='') or not FileExists(S) then Problem('BMP file was not found.');
-            if not SameText(ExtractFileExt(S),'.bmp') then Problem('Use a BMP image file.');
+            if (F[J]='') or not FileExists(S) then Problem('Image file was not found.');
+            if not SameText(ExtractFileExt(S),'.bmp') and not SameText(ExtractFileExt(S),'.png') then Problem('Use a BMP or PNG image file.');
           end;
         end;
       end;

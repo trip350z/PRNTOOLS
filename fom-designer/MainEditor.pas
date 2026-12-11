@@ -381,7 +381,7 @@ begin
   begin
     Dialog:=TOpenDialog.Create(Self);
     try
-      Dialog.Filter:='Bitmap files (*.bmp)|*.bmp';
+      Dialog.Filter:='Images (*.bmp;*.png)|*.bmp;*.png|PNG (*.png)|*.png|Bitmap (*.bmp)|*.bmp';
       if not Dialog.Execute then begin FAddKind:=''; Exit; end;
       InsertCommand('I',100,100);
       FGrid.Cells[1,5]:=Dialog.FileName; ApplyProperties(nil); FAddKind:='';

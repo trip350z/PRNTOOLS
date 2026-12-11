@@ -78,7 +78,7 @@ begin
       Template.Add('*                               [<ﾍﾟﾝ幅>;][<ﾍﾟﾝｽﾀｲﾙ>;][<ﾍﾟﾝｶﾗｰ>;]');
       Template.Add('*                               [<ﾌﾞﾗｼｶﾗｰ>;][<ﾌﾞﾗｼｽﾀｲﾙ>;]');
       Template.Add('*');
-      Template.Add('*                <ｲﾒｰｼﾞ>       I<X位置>;<Y位置>;<X2位置>;<Y2位置>;<BMPﾌｧｲﾙ名>;');
+      Template.Add('*                <ｲﾒｰｼﾞ>       I<X位置>;<Y位置>;<X2位置>;<Y2位置>;<BMP/PNGﾌｧｲﾙ名>;');
       Template.Add('*');
       Template.Add('*                <ﾊﾞｰｺｰﾄﾞ>     Z<種類>;<X位置>;<Y位置>;<印字高さ>;<印字幅>;');
       Template.Add('*                               <ｺｰﾄﾞ>;[<回転方向>;]');

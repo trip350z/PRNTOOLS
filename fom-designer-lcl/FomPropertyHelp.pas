@@ -31,7 +31,7 @@ begin
   if Name='Fill style' then Result:='塗り方。0=単色、1=透明、2=横線、3=縦線、4=斜線、5=逆斜線、6=格子、7=斜め格子。';
   if Name='Corner width' then Result:='角丸を描く楕円の幅。0.1mm単位。大きくすると角の横方向の丸みが増します。';
   if Name='Corner height' then Result:='角丸を描く楕円の高さ。0.1mm単位。大きくすると角の縦方向の丸みが増します。';
-  if Name='BMP file' then Result:='画像ファイルのパス。相対パスはFOMの保存フォルダを基準に解決します。指定した矩形に画像を拡大・縮小します。';
+  if Name='Image file' then Result:='BMP／PNG画像ファイルのパス。相対パスはFOMの保存フォルダを基準に解決します。指定した矩形に画像を拡大・縮小します。';
   if Name='Barcode type' then Result:='バーコードの種類。ITF、CODE39、NW7を指定します。';
   if Name='Data' then Result:='バーコードの内容。ITFは偶数桁の数字。NW7は先頭と末尾にA～Dを付けます。CODE39は数字・英大文字などの対応文字を指定します。';
   if Name='Rotation' then Result:='バーコードの回転指定。このエディターでは0（回転なし）を指定してください。';

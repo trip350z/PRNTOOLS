@@ -12,6 +12,7 @@ requires
 
 contains
   PT_D7Compat in 'PT_D7Compat.pas',
+  PT_PngImage in 'PT_PngImage.pas',
   PT_PRNTOOL in 'PT_PRNTOOL.pas',
   PT_ImageOut in 'PT_ImageOut.pas',
   PT_Imagedsp in 'PT_Imagedsp.pas',

@@ -223,3 +223,4 @@ LinuxのIDE登録は2026-12-11にUbuntu 26.04 / Lazarus 4.4で確認済みです
 
 Linux版の導入から帳票作成までの説明は[使用ガイド 第12章](../source-delphi7/USER_GUIDE.ja.md#sec-12)を参照してください。
 
+Image／I命令はBMPとPNGに対応します。PNGの透明部分は背面と合成します。Windows 32/64bitとLinuxでPNG描画・PDF出力を確認済みです。`tests/png_checks.lpi`で透明合成とPDF出力を検証できます。実プリンタ出力は未確認です。
