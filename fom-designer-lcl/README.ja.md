@@ -80,3 +80,6 @@ Linuxは既定gtk2、macOSはcocoaです。`LCL_WIDGETSET=qt5`等で変更でき
 ## Windows 64bitの再ビルド
 
 `build-win64.cmd "C:\lazarus" "C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe"` を実行します。64bit用RTL/LCLをビルドできるFPCが必要です。32bitホストのクロスコンパイラの場合は、第2引数へ `ppcrossx64.exe` を指定します。出力は `build/x86_64-win64/win32/` です。widgetset名のwin32は64bitビルドでも共通です。
+
+Linux版の導入から帳票作成までの説明は[使用ガイド 第12章](../source-delphi7/USER_GUIDE.ja.md#sec-12)を参照してください。
+
