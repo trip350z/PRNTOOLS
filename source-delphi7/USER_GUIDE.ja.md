@@ -1,6 +1,8 @@
-# PRNTOOL Delphi 7版 使用方法・印刷コマンド解説
+# PRNTOOL 使用方法・印刷コマンド解説（Delphi 7／Linux LCL）
 
-対象：このフォルダーのTPrintTool／PRNToolsRuntimeD7。作成日：2026年10月23日。
+対象：第1～11章はDelphi 7版、第12章はLinux向けLazarus/LCL版です。作成日：2026年10月23日。Linux版追記：2026年12月11日。
+
+Linuxで使用する場合は、まず[第12章 Linux版の導入と使用方法](#sec-12)を参照してください。第1～11章に記載したWindows専用パッケージ・パス・文字コード・PDFの制約は、Linux版にそのまま適用しません。
 
 このライブラリは、文字や図形の命令をテキストファイルに保存し、あとからプレビューまたはWindowsプリンタへ出力します。Delphiのメソッド呼出と、ファイルへ直接書く命令の両方を説明します。記述は同梱ソースの実装に合わせています。
 
@@ -17,6 +19,7 @@
 - [9. サンプルの生成と使い方](#sec-9)
 - [10. エラー対応と実装上の注意](#sec-10)
 - [11. 確認済みの範囲とソースの対応](#sec-11)
+- [12. Linux版の導入と使用方法](#sec-12)
 
 <a id="sec-1"></a>
 ## 1. 導入と処理の流れ
@@ -681,3 +684,135 @@ Delphi 7でRuntime/Designパッケージと回帰確認プログラムをビル�
 | PT_PrintToolReg.pas | IDEのツールパレット登録 |
 
 本書のMarkdown版は編集用、HTML版はブラウザーでの閲覧・印刷用です。HTML版は外部ライブラリやインターネット接続なしで開けます。
+
+
+<a id="sec-12"></a>
+## 12. Linux版の導入と使用方法
+
+### 12.1 使用するソースと確認環境
+
+Linuxでは、このフォルダーのDelphi 7用VCL版ではなく、リポジトリ内の`source-lcl`を使用します。クラス名は共通の`TPrintTool`です。
+
+| フォルダー／パッケージ | 用途 |
+| --- | --- |
+| source-lcl/prntoolruntime.lpk | LCL版の実行用パッケージ。描画・プレビュー・印刷・PDF出力 |
+| source-lcl/prntooldesign.lpk | Lazarus IDEのPRNToolsパレットへTPrintToolを登録 |
+| fom-designer-lcl | FOMを画面とソースの両方で編集するLazarus版エディター |
+
+Ubuntu 26.04 x86_64（WSL2/WSLg）、Lazarus 4.4、FPC 3.2.2、GTK2で確認しています。エディターのビルド・編集・保存・日本語描画に加え、IDEの再構築、パレット表示、フォームへの配置、Object Inspectorでのプロパティ表示、保存したアプリのビルド・起動まで成功しています。実プリンタでの紙出力は未確認です。ほかのディストリビューション、ARM64、Qt widgetsetでの同等動作を確認したものではありません。
+
+### 12.2 Ubuntu / Debianへの導入
+
+```sh
+sudo apt update
+sudo apt install lazarus fpc libgtk2.0-dev pkg-config fonts-noto-cjk xvfb xauth
+git clone https://github.com/trip350z/PRNTOOLS.git
+cd PRNTOOLS
+```
+
+GTK2の開発ファイルが不足すると、リンク時に`cannot find -lgtk-x11-2.0`等のエラーが出ます。日本語表示にはNoto CJK等の日本語フォントをインストールしてください。Xvfbとxauthは画面を表示せず自動検証を行う場合に使います。
+
+### 12.3 LazarusのIDEに登録する
+
+1. Lazarusの「Package → Open Package File」で`source-lcl/prntoolruntime.lpk`を開き、Compileします。
+2. 同様に`source-lcl/prntooldesign.lpk`を開きます。
+3. 「Use → Install」を選び、Lazarusの再構築と再起動を行います。
+4. パレットの「PRNTools」タブからプリンターアイコンの`TPrintTool`を選び、フォームをクリックします。
+5. 配置された`PrintTool1`を選ぶと、Object Inspectorで`FormatFile`、`WorkFile`、`InputEncoding`、`OutputEncoding`等を編集できます。
+
+TPrintToolは非ビジュアルコンポーネントです。フォームの設計時にはアイコンが表示されますが、アプリ実行時には表示されません。Delphi用のBPL/DCPはLinuxへインストールしません。
+
+普段のIDE設定から分離する場合は、次のように専用設定で登録できます。パッケージのパスは実際の配置先へ置き換えます。
+
+```sh
+lazbuild --pcp="$HOME/.lazarus-prntools" --ws=gtk2 --add-package-link /path/to/PRNTOOLS/source-lcl/prntoolruntime.lpk
+lazbuild --pcp="$HOME/.lazarus-prntools" --ws=gtk2 --add-package /path/to/PRNTOOLS/source-lcl/prntooldesign.lpk
+lazbuild --pcp="$HOME/.lazarus-prntools" --ws=gtk2 --build-ide=
+"$HOME/.lazarus-prntools/bin/lazarus" --pcp="$HOME/.lazarus-prntools"
+```
+
+上記の再構築後のIDE出力先は今回のUbuntu環境で確認したものです。環境により配置が異なる場合はビルドログの出力先を確認してください。
+
+### 12.4 最初の帳票を作る
+
+フォームへPrintTool1を配置し、ボタンクリックイベント等へ以下を記述します。usesには`SysUtils`と`PT_PrnTool`を含めます。LazarusのソースとAPI文字列はUTF-8を使用します。
+
+```pascal
+procedure TForm1.Button1Click(Sender: TObject);
+begin
+  PrintTool1.BeginDoc;
+  try
+    PrintTool1.Text(100,100,'Linuxの帳票サンプル','default',18,'B');
+    PrintTool1.Text(100,250,'位置と寸法は0.1mm単位です。');
+    PrintTool1.Box(100,400,1900,1000,2,0,'B+','W+',1);
+    PrintTool1.LayoutHV(100,400,1800,600,'日本語の帳票','C','C','default',16);
+    PrintTool1.BarCode(100,1200,150,900,'12345678','ITF');
+  finally
+    PrintTool1.EndDoc;
+  end;
+  PrintTool1.PrintImageView;
+end;
+```
+
+WorkFileを指定しない場合はコンポーネントが一時ファイルを管理します。自分で指定する場合は、書き込み可能なLinuxのパスを使います。既存の固定帳票を重ねる場合は`FormatFile`へFOMのパスを指定します。印刷・プレビューはメインスレッドで実行してください。
+
+### 12.5 プレビュー・PDF・紙への印刷
+
+`PrintImageView`でプレビューを開きます。PDFはLCL版の`ExportPDF`から直接出力できます。たとえば、帳票作成後に次を呼びます。
+
+```pascal
+PrintTool1.ExportPDF(IncludeTrailingPathDelimiter(GetUserDir) + 'sample.pdf');
+```
+
+LCL版のPDF出力はOSのPDFプリンタを必要としません。ページを画像化して格納する方式のため、PDF内の文字検索・テキスト選択はできません。Delphi 7版のWindows PDFプリンタ指定とは別の機能です。
+
+紙へ印刷するにはLinux側でCUPSのプリンタを設定し、プレビューの印刷操作から選択します。プリンタがなければ紙への出力はできません。WSLからWindows側のプリンタが自動的に使えるとは限りません。用紙・給紙・余白はプリンタの対応範囲に依存します。実印刷は利用環境で確認してください。
+
+### 12.6 Linux版FOMエディター
+
+リポジトリのルートから次を実行します。
+
+```sh
+cd fom-designer-lcl
+sh build.sh
+./build/x86_64-linux/gtk2/FomDesignerLCL
+```
+
+ビルド先はCPU・OS・widgetset別です。ARM64ではフォルダー名が異なります。Ubuntu 26.04 x86_64用の配布tar.gzを使う場合は、展開後に`./FomDesignerLCL`で起動します。古いLinuxではglibc等の互換性に制約があるためソースからビルドしてください。
+
+「ファイル → 新規」で帳票を作成し、上部の配置ボタンで文字・図形・画像・Barcodeを追加します。選択後、右側で値を編集し「属性を反映」で確定します。Fontは一覧から選べ、項目名・値にマウスを合わせると説明が表示されます。
+
+図形・画像・文字枠・Barcodeはハンドルをドラッグして寸法を変更できます。L線は両端を動かして縦線・横線・斜め線に変更できます。グリッドは表示・非表示を選べ、線や文字の背面に描画します。グリッド自体はFOM・印刷・PDFには含めません。「コマンド編集」でFOMを直接編集し、「文書 → コードを反映」で画面へ反映します。
+
+### 12.7 Windowsとのファイル交換
+
+| 項目 | Linux / LCLでの扱い |
+| --- | --- |
+| FOM文字コード | UTF-8とCP932を自動判定して読み込み。標準保存はUTF-8 |
+| Delphi 7へ渡すFOM | エディターの保存文字コードでCP932を選択。表現できない文字は保存エラー |
+| 画像パス | FOMを基準とした相対パスを推奨。Windowsのドライブ付きパスを置き換える |
+| 大文字・小文字 | ファイル名の大文字・小文字を一致させる |
+| フォント | OSごとに利用可能なものを選択。代替フォントで字幅が変わる場合がある |
+| FOM命令 | 座標・寸法の0.1mm単位と基本命令を継承。LCLの厳密な解釈はsource-lclのREADMEを参照 |
+
+### 12.8 検証・トラブル対応
+
+```sh
+cd fom-designer-lcl
+sh test-linux.sh
+```
+
+Xvfbがあれば仮想画面で検証します。モデル検証とGUI検証の結果、描画BMPはビルド出力先に保存します。紙の印刷は行いません。
+
+| 症状 | 確認すること |
+| --- | --- |
+| GTKのリンクエラー | libgtk2.0-devが入っているか |
+| cannot open display | GUIセッションで起動しているか。自動検証ではXvfbを使用 |
+| 日本語が四角になる | 日本語フォントの導入とFont指定 |
+| 画像が見つからない | パス、大文字・小文字、画像の同梱 |
+| PRNToolsタブがない | RuntimeのコンパイルだけでなくDesignのInstallとIDE再構築を行ったか |
+| 再起動してもタブがない | パッケージを組み込んだIDEと同じ設定フォルダーで起動しているか |
+| プリンタが見つからない | Linux側のCUPS設定。プレビューやPDF出力とは別に確認 |
+
+関連資料：[Linux版導入・IDE登録手順](../fom-designer-lcl/LINUX.ja.md)、[LCLライブラリの説明](../source-lcl/README.ja.md)、[FOMエディターの使用方法](../fom-designer-lcl/README.ja.md)。
+
